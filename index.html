@@ -68,16 +68,18 @@ a:hover { color: var(--color-accent-800); }
 
   <main id="top" style="max-width:1200px;margin:0 auto;padding:0 clamp(20px, 5vw, 72px);">
 
-    <section ref="{{ heroRef }}" aria-labelledby="hero-title" style="position:relative;padding:clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px) {{ heroPadLeft }};margin-top:clamp(16px, 3vw, 40px);">
-      <div aria-hidden="true" style="position:absolute;inset:0 0 0 {{ heroPadLeft }};pointer-events:none;background-image:radial-gradient(circle, color-mix(in srgb, var(--color-text) 13%, transparent) 1px, transparent 1.6px);background-size:16px 16px;-webkit-mask-image:linear-gradient(105deg, transparent 30%, #000 75%);mask-image:linear-gradient(105deg, transparent 30%, #000 75%);"></div>
-      <div ref="{{ glowRef }}" aria-hidden="true" style="position:absolute;inset:0 0 0 {{ heroPadLeft }};pointer-events:none;opacity:{{ glowOpacity }};transition:opacity 300ms ease;background-image:radial-gradient(circle, var(--color-accent) 1.2px, transparent 1.8px);background-size:16px 16px;-webkit-mask-image:radial-gradient(200px circle at var(--mx, -400px) var(--my, -400px), #000, transparent 75%);mask-image:radial-gradient(200px circle at var(--mx, -400px) var(--my, -400px), #000, transparent 75%);"></div>
+    <section ref="{{ heroRef }}" aria-labelledby="hero-title" style="position:relative;padding:clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);margin-top:clamp(16px, 3vw, 40px);">
+      <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle, color-mix(in srgb, var(--color-text) 13%, transparent) 1px, transparent 1.6px);background-size:16px 16px;-webkit-mask-image:linear-gradient(105deg, transparent 30%, #000 75%);mask-image:linear-gradient(105deg, transparent 30%, #000 75%);"></div>
+      <div ref="{{ glowRef }}" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:{{ glowOpacity }};transition:opacity 300ms ease;background-image:radial-gradient(circle, var(--color-accent) 1.2px, transparent 1.8px);background-size:16px 16px;-webkit-mask-image:radial-gradient(200px circle at var(--mx, -400px) var(--my, -400px), #000, transparent 75%);mask-image:radial-gradient(200px circle at var(--mx, -400px) var(--my, -400px), #000, transparent 75%);"></div>
 
       <sc-if value="{{ showElbow }}" hint-placeholder-val="{{ true }}">
+        <div aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;left:calc(-1 * {{ elbowOffset }});pointer-events:none;">
         <div aria-hidden="true" style="position:absolute;left:0;top:0;width:min(44%, 440px);height:120px;border-top:12px solid var(--color-accent);border-left:{{ elbowW }} solid var(--color-accent);border-top-left-radius:56px;pointer-events:none;"></div>
         <div aria-hidden="true" style="position:absolute;top:0;left:calc(min(44%, 440px) + 6px);height:12px;width:44px;border-radius:0 999px 999px 0;background:var(--color-accent-300);pointer-events:none;"></div>
         <span aria-hidden="true" style="position:absolute;top:-1px;left:calc(min(44%, 440px) + 62px);font-size:11px;line-height:14px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-neutral-700);white-space:nowrap;">// 00 Profile</span>
         <div aria-hidden="true" style="position:absolute;left:0;top:126px;width:{{ elbowW }};height:88px;background:var(--color-accent-300);pointer-events:none;"></div>
         <div aria-hidden="true" style="position:absolute;left:0;top:220px;bottom:0;width:{{ elbowW }};border-radius:0 0 999px 999px;background:var(--color-neutral-300);pointer-events:none;"></div>
+        </div>
       </sc-if>
       <sc-if value="{{ showTopBar }}" hint-placeholder-val="{{ false }}">
         <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;display:flex;gap:6px;align-items:center;">
@@ -585,8 +587,8 @@ class Component extends DCLogic {
         color: s.active === id ? 'var(--color-bg)' : 'var(--color-text)',
         onClick: () => {}
       })),
-      heroPadLeft: framing && bp !== 'sm' ? (bp === 'lg' ? '72px' : '52px') : '0px',
-      elbowW: bp === 'lg' ? '32px' : '22px',
+      elbowOffset: bp === 'lg' ? '52px' : '28px',
+      elbowW: bp === 'lg' ? '32px' : '12px',
       showElbow: framing && bp !== 'sm', showTopBar: framing && bp === 'sm',
       glowOpacity: glow ? 1 : 0,
       onlineDot: this._dot,
